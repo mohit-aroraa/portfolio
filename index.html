@@ -53,7 +53,6 @@
       padding: 0 24px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -88,11 +87,7 @@
       background: var(--accent);
     }
 
-    nav {
-      display: flex;
-      gap: 24px;
-    }
-
+    nav { display: flex; gap: 24px; }
     nav a {
       text-decoration: none;
       color: var(--muted);
@@ -100,7 +95,6 @@
       font-weight: 500;
       transition: color 0.2s;
     }
-
     nav a:hover { color: var(--ink); }
 
     .theme-btn {
@@ -112,12 +106,8 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.15s;
     }
 
-    .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-
-    /* Hero */
     .hero {
       padding: 88px 0 64px;
       border-bottom: 1px solid var(--line);
@@ -158,12 +148,7 @@
       margin: 0 0 36px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn {
       display: inline-flex;
@@ -174,25 +159,11 @@
       font-weight: 600;
       font-size: 0.92rem;
       text-decoration: none;
-      transition: transform 0.18s ease, border-color 0.2s, background 0.2s;
     }
 
-    .btn-primary {
-      background: var(--ink);
-      color: var(--bg);
-    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-outline { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 
-    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-
-    .btn-outline {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-    /* Marquee */
     .marquee {
       overflow: hidden;
       border-bottom: 1px solid var(--line);
@@ -214,11 +185,7 @@
       to { transform: translateX(-50%); }
     }
 
-    /* Sections */
-    section {
-      padding: 76px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    section { padding: 76px 0; border-bottom: 1px solid var(--line); }
 
     .section-kicker {
       font-size: 0.78rem;
@@ -245,12 +212,7 @@
       line-height: 1.1;
     }
 
-    /* Filters */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
       border: 1px solid var(--line);
@@ -261,17 +223,10 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .filter-btn:hover { color: var(--ink); border-color: var(--ink); }
-    .filter-btn.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
+    .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-    /* Case Studies Grid */
     .work-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -291,10 +246,7 @@
       transition: border-color 0.2s, transform 0.2s;
     }
 
-    .work-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
+    .work-card:hover { border-color: var(--accent); transform: translateY(-3px); }
 
     .card-meta {
       display: flex;
@@ -314,23 +266,24 @@
       font-size: 0.78rem;
     }
 
-    .work-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
-    }
+    .work-card h3 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .work-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
-    .work-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .card-cta {
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--ink);
     }
+
+    .ext-link {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ext-link:hover { text-decoration: underline; }
 
     .press-strip {
       margin-top: 24px;
@@ -343,14 +296,8 @@
       color: var(--muted);
     }
 
-    /* Experience Ledger */
-    .ledger {
-      border-top: 1px solid var(--line);
-    }
-
-    .ledger-item {
-      border-bottom: 1px solid var(--line);
-    }
+    .ledger { border-top: 1px solid var(--line); }
+    .ledger-item { border-bottom: 1px solid var(--line); }
 
     .ledger-trigger {
       width: 100%;
@@ -372,28 +319,12 @@
     .ledger-plus { font-size: 1.2rem; color: var(--muted); transition: transform 0.2s; }
     .ledger-item.open .ledger-plus { transform: rotate(45deg); color: var(--accent); }
 
-    .ledger-panel {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
-    }
-
+    .ledger-panel { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
     .ledger-item.open .ledger-panel { max-height: 360px; }
 
-    .ledger-body {
-      padding: 0 0 24px 196px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .ledger-body { padding: 0 0 24px 196px; color: var(--muted); font-size: 0.94rem; }
+    .ledger-body ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
 
-    .ledger-body ul {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 8px;
-    }
-
-    /* Toolkit */
     .stack-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -420,12 +351,11 @@
     .stack-card strong { font-size: 0.98rem; display: block; margin-bottom: 4px; }
     .stack-card span { font-size: 0.84rem; color: var(--muted); }
 
-    /* Education & Certs */
-    .edu-grid {
+    .edu-grid, .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
     .edu-card {
@@ -435,14 +365,6 @@
       padding: 20px;
     }
 
-    /* Contact / Footer */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -450,9 +372,7 @@
       padding: 20px;
       text-decoration: none;
       color: inherit;
-      transition: border-color 0.2s;
     }
-
     .contact-card:hover { border-color: var(--accent); }
     .contact-card small { display: block; color: var(--muted); font-size: 0.76rem; margin-bottom: 4px; }
 
@@ -466,7 +386,6 @@
       gap: 12px;
     }
 
-    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -486,35 +405,16 @@
       border-left: 1px solid var(--line);
       padding: 32px;
       overflow-y: auto;
-      animation: slideIn 0.24s ease-out;
     }
 
-    @keyframes slideIn {
-      from { transform: translateX(100%); }
-      to { transform: translateX(0); }
-    }
-
-    .drawer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .toggle-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 18px 0 12px;
-    }
-
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
     .drawer-box {
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 16px;
       font-size: 0.92rem;
-      color: var(--ink);
     }
 
     @media (max-width: 780px) {
@@ -657,7 +557,7 @@
 
     <footer>
       <span>© 2026 Mohit Arora · Lead UI Engineer</span>
-      <span class="mono">Vancouver, BC · Built as a single self-contained file</span>
+      <span class="mono">Vancouver, BC · Single-file portfolio</span>
     </footer>
   </main>
 
@@ -666,7 +566,6 @@
   </div>
 
   <script>
-    // Theme toggle with persistence
     const themeBtn = document.getElementById("themeBtn");
     const savedTheme = localStorage.getItem("mohit-theme");
     if (savedTheme) {
@@ -680,7 +579,6 @@
       themeBtn.textContent = next === "light" ? "Dark" : "Light";
     });
 
-    // Live Vancouver clock
     const vanClock = document.getElementById("vanClock");
     function updateClock() {
       vanClock.textContent = new Intl.DateTimeFormat("en-CA", {
@@ -693,7 +591,6 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // Projects Data
     const projects = [
       {
         id: "brunt",
@@ -701,6 +598,8 @@
         org: "Anatta · Shopify Plus",
         metric: "+40.7% Mobile CVR",
         title: "BRUNT Workwear",
+        sourceUrl: "https://anatta.io/success-stories/brunt/",
+        sourceLabel: "Anatta case study ↗",
         summary: "Mobile-first storefront architecture and Horizon-era modernization supporting rapid omnichannel growth.",
         details: "Supported high-volume product drops and peak traffic moments ($2.5M single-day peak and $300M+ annual revenue context, alongside a 20-point Lighthouse lift on the Horizon rebuild).",
         highlights: [
@@ -715,6 +614,8 @@
         org: "Anatta · CRO & Quiz",
         metric: "+5.76% CVR · -46% Quiz Time",
         title: "Bare Performance Nutrition (BPN)",
+        sourceUrl: "https://anatta.io/success-stories/bare-performance-nutrition/",
+        sourceLabel: "Anatta case study ↗",
         summary: "Guided supplement discovery and subscription clarity for a nine-figure community-first brand.",
         details: "Focused on high-trust UX improvements without auto-enrollment, rebuilding the product quiz and streamlining discovery.",
         highlights: [
@@ -729,6 +630,8 @@
         org: "Anatta · Full Revamp",
         metric: "~35% Rev · -12% Drop-off",
         title: "Vimergy",
+        sourceUrl: "",
+        sourceLabel: "",
         summary: "End-to-end checkout optimization and component-based UI revamp across multi-regional storefronts.",
         details: "Paired hypothesis-driven A/B experimentation with cleaner reusable UI components and Core Web Vitals tuning.",
         highlights: [
@@ -744,6 +647,8 @@
         org: "Anatta · Theme Ops",
         metric: "~$15K/mo Est. Savings",
         title: "M.Gemi",
+        sourceUrl: "https://anatta.io/success-stories/mgemi/",
+        sourceLabel: "Anatta case study ↗",
         summary: "Consolidated storefront patterns and operational tooling for Italy-to-doorstep fulfillment.",
         details: "Reduced recurring maintenance overhead through cleaner theme architecture and reusable campaign sections.",
         highlights: [
@@ -757,6 +662,8 @@
         org: "Open Financial · Fintech SaaS",
         metric: "-40% Manual Time · +50% Coverage",
         title: "Open Money — Connected Banking",
+        sourceUrl: "https://open.money/",
+        sourceLabel: "Open Money ↗",
         summary: "One of my key career milestones: digital current-account onboarding, e-KYC flows, and automated expense tools.",
         details: "Built scalable frontend architecture for a platform serving 50,000+ finance teams, integrating 40+ banks and 28 ERP plugins ($40B+ annualised B2B payments context).",
         highlights: [
@@ -788,8 +695,14 @@
               <h3 class="display" style="margin-top:14px">${p.title}</h3>
               <p>${p.summary}</p>
             </div>
-            <div class="card-cta mono">View case study →</div>
+            <div class="card-links mono">
+              <span>View case study →</span>
+              ${p.sourceUrl ? `<a class="ext-link" href="${p.sourceUrl}" target="_blank" rel="noreferrer">${p.sourceLabel}</a>` : ""}
+            </div>
           `;
+          card.querySelectorAll(".ext-link").forEach((a) => {
+            a.addEventListener("click", (e) => e.stopPropagation());
+          });
           card.addEventListener("click", () => openDrawer(p));
           workGrid.appendChild(card);
         });
@@ -832,6 +745,7 @@
         <ul style="padding-left:18px;color:var(--ink);display:grid;gap:8px;margin:18px 0">
           ${p.highlights.map((h) => `<li>${h}</li>`).join("")}
         </ul>
+        ${p.sourceUrl ? `<p style="margin:14px 0"><a class="ext-link mono" href="${p.sourceUrl}" target="_blank" rel="noreferrer">${p.sourceLabel}</a></p>` : ""}
         ${interactive}
       `;
       drawerBackdrop.classList.add("open");
@@ -886,7 +800,6 @@
     });
     renderWork();
 
-    // Experience Ledger
     const roles = [
       {
         period: "Jun 2023 – Present",
@@ -955,13 +868,10 @@
           </div>
         </div>
       `;
-      el.querySelector("button").addEventListener("click", () => {
-        el.classList.toggle("open");
-      });
+      el.querySelector("button").addEventListener("click", () => el.classList.toggle("open"));
       ledger.appendChild(el);
     });
 
-    // Toolkit
     const stackItems = [
       { cat: "Frontend", name: "JavaScript (ES6+) & TypeScript", note: "Modern, modular application logic" },
       { cat: "Frontend", name: "Angular 2+ & Liquid", note: "Enterprise apps & Shopify storefronts" },
