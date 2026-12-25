@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -98,6 +99,9 @@
     nav a:hover { color: var(--ink); }
 
     .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
@@ -106,7 +110,9 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
     }
+    .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     .hero {
       padding: 88px 0 64px;
@@ -435,7 +441,10 @@
         <a href="#toolkit">Toolkit</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-btn mono" id="themeBtn" type="button">Dark</button>
+      <button class="theme-btn mono" id="themeBtn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon" aria-hidden="true"></span>
+        <span id="themeLabel">Dark</span>
+      </button>
     </div>
   </header>
 
@@ -568,17 +577,25 @@
   </div>
 
   <script>
+    const sunSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`;
+    const moonSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
     const themeBtn = document.getElementById("themeBtn");
-    const savedTheme = localStorage.getItem("mohit-theme");
-    if (savedTheme) {
-      document.documentElement.dataset.theme = savedTheme;
-      themeBtn.textContent = savedTheme === "light" ? "Dark" : "Light";
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(mode) {
+      document.documentElement.dataset.theme = mode;
+      localStorage.setItem("mohit-theme", mode);
+      const isLight = mode === "light";
+      themeIcon.innerHTML = isLight ? moonSvg : sunSvg;
+      themeLabel.textContent = isLight ? "Dark" : "Light";
     }
+
+    applyTheme(localStorage.getItem("mohit-theme") || "light");
     themeBtn.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem("mohit-theme", next);
-      themeBtn.textContent = next === "light" ? "Dark" : "Light";
+      applyTheme(next);
     });
 
     const vanClock = document.getElementById("vanClock");
@@ -926,3 +943,5 @@
   </script>
 </body>
 </html>
+
+```
