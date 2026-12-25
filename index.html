@@ -484,4 +484,523 @@
       height: 100%;
       background: var(--surface);
       border-left: 1px solid var(--line);
-      padding: 32px
+      padding: 32px;
+      overflow-y: auto;
+      animation: slideIn 0.24s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 12px;
+    }
+
+    .drawer-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    @media (max-width: 780px) {
+      nav { display: none; }
+      .ledger-trigger { grid-template-columns: 1fr auto; }
+      .ledger-period { grid-column: 1 / -1; }
+      .ledger-body { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="logo display"><span class="dot"></span>Mohit Arora</a>
+      <nav>
+        <a href="#work">Selected Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn mono" id="themeBtn" type="button">Dark</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="status-pill mono">
+        <span class="live"></span>
+        <span>Lead UI Engineer · Vancouver, BC</span>
+        <span>|</span>
+        <span id="vanClock">--:--:-- PT</span>
+      </div>
+      <h1 class="display">Hi, I’m Mohit — I build fast, scalable interfaces people love to use.</h1>
+      <p class="hero-sub">
+        With 10+ years across e-commerce, SaaS, and enterprise web applications, I focus on clean frontend architecture, measurable conversion lifts, and maintainable UI systems. I’m also an AI-enabled engineer who weaves modern assistance into my daily craft for rapid scaffolding, safer refactoring, automated first-pass reviews, and stronger quality gates.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="marquee mono" aria-hidden="true">
+    <div class="marquee-track">
+      <span>10+ YEARS UI ENGINEERING</span><span>•</span>
+      <span>$2M+/MO SHOPIFY STOREFRONTS</span><span>•</span>
+      <span>+40.7% MOBILE CVR (BRUNT)</span><span>•</span>
+      <span>~35% REV GROWTH (VIMERGY)</span><span>•</span>
+      <span>-40% MANUAL TIME (OPEN MONEY)</span><span>•</span>
+      <span>AI-ENABLED DAILY CRAFT</span><span>•</span>
+      <span>CORE WEB VITALS &amp; SEO</span><span>•</span>
+      <span>10+ YEARS UI ENGINEERING</span><span>•</span>
+      <span>$2M+/MO SHOPIFY STOREFRONTS</span><span>•</span>
+      <span>+40.7% MOBILE CVR (BRUNT)</span><span>•</span>
+      <span>~35% REV GROWTH (VIMERGY)</span><span>•</span>
+      <span>-40% MANUAL TIME (OPEN MONEY)</span><span>•</span>
+      <span>AI-ENABLED DAILY CRAFT</span><span>•</span>
+      <span>CORE WEB VITALS &amp; SEO</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="work">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker mono">01 / Selected Work</span>
+          <h2 class="display">Things I’ve built &amp; scaled</h2>
+        </div>
+        <div class="filters" id="workFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ecom">E-Commerce</button>
+          <button class="filter-btn" data-filter="fintech">Fintech &amp; SaaS</button>
+        </div>
+      </div>
+
+      <div class="work-grid" id="workGrid"></div>
+
+      <div class="press-strip">
+        <strong>External press context:</strong> BRUNT Workwear’s reported $4M Black Friday milestone (Forbes, Dec 9, 2026) highlights the scale of the storefront trajectory; full article access may be paywalled.
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker mono">02 / Experience Ledger</span>
+          <h2 class="display">Career timeline (2015 – Present)</h2>
+        </div>
+      </div>
+      <div class="ledger" id="ledger"></div>
+    </section>
+
+    <section id="toolkit">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker mono">03 / Toolkit</span>
+          <h2 class="display">Languages, UI systems &amp; quality</h2>
+        </div>
+        <div class="filters" id="stackFilters"></div>
+      </div>
+      <div class="stack-grid" id="stackGrid"></div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <span class="stack-cat mono">Education</span>
+          <strong>Bachelor of Technology (B.Tech)</strong>
+          <div style="color:var(--muted);font-size:0.9rem">Punjab Technical University, India · 2011 – 2015</div>
+        </div>
+        <div class="edu-card">
+          <span class="stack-cat mono">Certification</span>
+          <strong>Certified Scrum Master (CSM)</strong>
+          <div style="color:var(--muted);font-size:0.9rem">Scrum Alliance</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom:0">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker mono">04 / Contact</span>
+          <h2 class="display">Let’s build something fast</h2>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:er.mohitarora@hotmail.com">
+          <small class="mono">Email</small>
+          <strong>er.mohitarora@hotmail.com</strong>
+        </a>
+        <a class="contact-card" href="tel:+12049910080">
+          <small class="mono">Phone</small>
+          <strong>(204) 991-0080</strong>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/mohit-aroraa/" target="_blank" rel="noreferrer">
+          <small class="mono">LinkedIn</small>
+          <strong>linkedin.com/in/mohit-aroraa</strong>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Mohit Arora · Lead UI Engineer</span>
+      <span class="mono">Vancouver, BC · Built as a single self-contained file</span>
+    </footer>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <aside class="drawer" id="drawer"></aside>
+  </div>
+
+  <script>
+    // Theme toggle with persistence
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("mohit-theme");
+    if (savedTheme) {
+      document.documentElement.dataset.theme = savedTheme;
+      themeBtn.textContent = savedTheme === "light" ? "Dark" : "Light";
+    }
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("mohit-theme", next);
+      themeBtn.textContent = next === "light" ? "Dark" : "Light";
+    });
+
+    // Live Vancouver clock
+    const vanClock = document.getElementById("vanClock");
+    function updateClock() {
+      vanClock.textContent = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Vancouver",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }).format(new Date()) + " PT";
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Projects Data
+    const projects = [
+      {
+        id: "brunt",
+        cat: "ecom",
+        org: "Anatta · Shopify Plus",
+        metric: "+40.7% Mobile CVR",
+        title: "BRUNT Workwear",
+        summary: "Mobile-first storefront architecture and Horizon-era modernization supporting rapid omnichannel growth.",
+        details: "Supported high-volume product drops and peak traffic moments ($2.5M single-day peak and $300M+ annual revenue context, alongside a 20-point Lighthouse lift on the Horizon rebuild).",
+        highlights: [
+          "40.7% lift in mobile conversion in under two quarters",
+          "20% conversion lift from PLP improvements within 11 days",
+          "Engineered for high-traffic drops and peak BFCM events"
+        ]
+      },
+      {
+        id: "bpn",
+        cat: "ecom",
+        org: "Anatta · CRO & Quiz",
+        metric: "+5.76% CVR · -46% Quiz Time",
+        title: "Bare Performance Nutrition (BPN)",
+        summary: "Guided supplement discovery and subscription clarity for a nine-figure community-first brand.",
+        details: "Focused on high-trust UX improvements without auto-enrollment, rebuilding the product quiz and streamlining discovery.",
+        highlights: [
+          "Quiz completion time reduced by 46% and completion rate up 12%",
+          "Conversion up 5.76% and bounce rate down 14% YoY",
+          "Part of a multi-year arc supporting 1,400% subscription growth"
+        ]
+      },
+      {
+        id: "vimergy",
+        cat: "ecom",
+        org: "Anatta · Full Revamp",
+        metric: "~35% Rev · -12% Drop-off",
+        title: "Vimergy",
+        summary: "End-to-end checkout optimization and component-based UI revamp across multi-regional storefronts.",
+        details: "Paired hypothesis-driven A/B experimentation with cleaner reusable UI components and Core Web Vitals tuning.",
+        highlights: [
+          "Reduced checkout cart drop-off by 12%",
+          "Approximately 35% revenue growth over 8 months",
+          "Improved load performance and cross-browser reliability"
+        ],
+        hasBeforeAfter: true
+      },
+      {
+        id: "mgemi",
+        cat: "ecom",
+        org: "Anatta · Theme Ops",
+        metric: "~$15K/mo Est. Savings",
+        title: "M.Gemi",
+        summary: "Consolidated storefront patterns and operational tooling for Italy-to-doorstep fulfillment.",
+        details: "Reduced recurring maintenance overhead through cleaner theme architecture and reusable campaign sections.",
+        highlights: [
+          "Approximately $15K in projected monthly operational savings",
+          "Streamlined merchandising and seasonal campaign launches"
+        ]
+      },
+      {
+        id: "open",
+        cat: "fintech",
+        org: "Open Financial · Fintech SaaS",
+        metric: "-40% Manual Time · +50% Coverage",
+        title: "Open Money — Connected Banking",
+        summary: "One of my key career milestones: digital current-account onboarding, e-KYC flows, and automated expense tools.",
+        details: "Built scalable frontend architecture for a platform serving 50,000+ finance teams, integrating 40+ banks and 28 ERP plugins ($40B+ annualised B2B payments context).",
+        highlights: [
+          "Digitized Axis Bank Current Account onboarding and e-KYC flows",
+          "Automated expense workflows cutting manual processing time by 40%",
+          "Added PR quality gates: 30% fewer critical issues, 50% higher test coverage"
+        ],
+        hasArchTabs: true
+      }
+    ];
+
+    const workGrid = document.getElementById("workGrid");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawer = document.getElementById("drawer");
+
+    function renderWork(filter = "all") {
+      workGrid.innerHTML = "";
+      projects
+        .filter((p) => filter === "all" || p.cat === filter)
+        .forEach((p) => {
+          const card = document.createElement("article");
+          card.className = "work-card";
+          card.innerHTML = `
+            <div>
+              <div class="card-meta mono">
+                <span>${p.org}</span>
+                <span class="metric-badge">${p.metric}</span>
+              </div>
+              <h3 class="display" style="margin-top:14px">${p.title}</h3>
+              <p>${p.summary}</p>
+            </div>
+            <div class="card-cta mono">View case study →</div>
+          `;
+          card.addEventListener("click", () => openDrawer(p));
+          workGrid.appendChild(card);
+        });
+    }
+
+    function openDrawer(p) {
+      let interactive = "";
+      if (p.hasBeforeAfter) {
+        interactive = `
+          <div class="toggle-row">
+            <button class="filter-btn active" id="baBefore">Before Revamp</button>
+            <button class="filter-btn" id="baAfter">After Revamp</button>
+          </div>
+          <div class="drawer-box" id="baBox">
+            <strong>Before:</strong> Fragmented checkout steps, higher mobile drop-off, and legacy UI components slowing down experimentation.
+          </div>
+        `;
+      }
+      if (p.hasArchTabs) {
+        interactive = `
+          <div class="toggle-row">
+            <button class="filter-btn active" data-tab="ekyc">e-KYC Pipeline</button>
+            <button class="filter-btn" data-tab="expense">Expense Automation</button>
+            <button class="filter-btn" data-tab="gates">CI/CD Quality Gates</button>
+          </div>
+          <div class="drawer-box" id="archBox">
+            <strong>e-KYC Pipeline:</strong> Stepwise digital onboarding for Axis Bank Current Accounts with validation resilience, application filing, and initial fund transfer flows.
+          </div>
+        `;
+      }
+
+      drawer.innerHTML = `
+        <div class="drawer-top">
+          <span class="mono" style="font-size:0.8rem;color:var(--muted)">${p.org}</span>
+          <button class="filter-btn mono" id="closeDrawer">Close ✕</button>
+        </div>
+        <h2 class="display" style="margin:0 0 10px">${p.title}</h2>
+        <span class="metric-badge mono" style="display:inline-block;margin-bottom:18px">${p.metric}</span>
+        <p style="color:var(--muted);margin-top:0">${p.details}</p>
+        <ul style="padding-left:18px;color:var(--ink);display:grid;gap:8px;margin:18px 0">
+          ${p.highlights.map((h) => `<li>${h}</li>`).join("")}
+        </ul>
+        ${interactive}
+      `;
+      drawerBackdrop.classList.add("open");
+      drawerBackdrop.setAttribute("aria-hidden", "false");
+      document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+
+      if (p.hasBeforeAfter) {
+        const box = document.getElementById("baBox");
+        document.getElementById("baBefore").onclick = (e) => {
+          e.target.classList.add("active");
+          document.getElementById("baAfter").classList.remove("active");
+          box.innerHTML = "<strong>Before:</strong> Fragmented checkout steps, higher mobile drop-off, and legacy UI components slowing down experimentation.";
+        };
+        document.getElementById("baAfter").onclick = (e) => {
+          e.target.classList.add("active");
+          document.getElementById("baBefore").classList.remove("active");
+          box.innerHTML = "<strong>After:</strong> -12% cart drop-off and ~35% revenue growth over 8 months through targeted A/B testing and faster, reusable UI components.";
+        };
+      }
+
+      if (p.hasArchTabs) {
+        const tabCopy = {
+          ekyc: "<strong>e-KYC Pipeline:</strong> Stepwise digital onboarding for Axis Bank Current Accounts with validation resilience, application filing, and initial fund transfer flows.",
+          expense: "<strong>Expense Automation:</strong> Streamlined business expense management UI that cut manual processing time by 40%.",
+          gates: "<strong>CI/CD Quality Gates:</strong> Automated PR review loops and quality checks reducing critical code issues by 30% and lifting test coverage by 50%."
+        };
+        drawer.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.onclick = () => {
+            drawer.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("archBox").innerHTML = tabCopy[btn.dataset.tab];
+          };
+        });
+      }
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.remove("open");
+      drawerBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    drawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === drawerBackdrop) closeDrawer();
+    });
+
+    document.querySelectorAll("#workFilters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#workFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderWork(btn.dataset.filter);
+      });
+    });
+    renderWork();
+
+    // Experience Ledger
+    const roles = [
+      {
+        period: "Jun 2023 – Present",
+        role: "Lead UI Engineer",
+        company: "Anatta Design · Vancouver (Remote)",
+        bullets: [
+          "Architect scalable frontend solutions for high-traffic Shopify brands exceeding $2M+/month in revenue.",
+          "Led A/B testing strategies reducing checkout drop-off rates by 12% on key client storefronts.",
+          "Built custom themes and component-based Liquid/JS/CSS systems for long-term maintainability.",
+          "Improved Core Web Vitals, SEO, and end-to-end site performance across multiple client revamps."
+        ]
+      },
+      {
+        period: "Jun 2022 – May 2023",
+        role: "Lead Frontend Developer",
+        company: "Open Financial Technologies · Bangalore",
+        bullets: [
+          "Led frontend architecture for Open Money, a large-scale fintech SaaS platform serving millions of businesses.",
+          "Engineered digital banking onboarding for Axis Bank Current Accounts with e-KYC and initial fund transfers.",
+          "Added PR pipeline quality gates, cutting critical code issues by 30% and increasing test coverage by 50%.",
+          "Mentored frontend engineers through structured code reviews and shared architectural standards."
+        ]
+      },
+      {
+        period: "Oct 2019 – May 2022",
+        role: "Senior Associate",
+        company: "PwC Service Delivery Center · Bangalore",
+        bullets: [
+          "Partnered with design, product, and backend teams to deliver enterprise client applications on schedule.",
+          "Led frontend delivery from kickoff to release with strict code quality and security-conscious reviews.",
+          "Collaborated with onshore stakeholders across time zones to propose and ship UX improvements."
+        ]
+      },
+      {
+        period: "Oct 2016 – Sep 2019",
+        role: "Senior Software Engineer",
+        company: "TechChefs Software Pvt. Ltd. · Bangalore",
+        bullets: [
+          "Built responsive, accessible web applications across desktop, tablet, and mobile.",
+          "Authored technical documentation and guides to support cross-functional maintainability."
+        ]
+      },
+      {
+        period: "Jun 2015 – Sep 2016",
+        role: "Software Engineer",
+        company: "TBG Consultants Pvt. Ltd. · Bangalore",
+        bullets: [
+          "Developed cross-browser enterprise web solutions and SharePoint workflow automations."
+        ]
+      }
+    ];
+
+    const ledger = document.getElementById("ledger");
+    roles.forEach((r, idx) => {
+      const el = document.createElement("div");
+      el.className = "ledger-item" + (idx === 0 ? " open" : "");
+      el.innerHTML = `
+        <button class="ledger-trigger" type="button">
+          <span class="ledger-period mono">${r.period}</span>
+          <span class="ledger-role">${r.role} <span class="ledger-company">— ${r.company}</span></span>
+          <span class="ledger-plus">+</span>
+        </button>
+        <div class="ledger-panel">
+          <div class="ledger-body">
+            <ul>${r.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+      el.querySelector("button").addEventListener("click", () => {
+        el.classList.toggle("open");
+      });
+      ledger.appendChild(el);
+    });
+
+    // Toolkit
+    const stackItems = [
+      { cat: "Frontend", name: "JavaScript (ES6+) & TypeScript", note: "Modern, modular application logic" },
+      { cat: "Frontend", name: "Angular 2+ & Liquid", note: "Enterprise apps & Shopify storefronts" },
+      { cat: "UI & Styles", name: "SCSS / SASS & Tailwind CSS", note: "Scalable design systems & tokens" },
+      { cat: "UI & Styles", name: "Angular Material & Responsive UI", note: "Accessible, cross-browser polish" },
+      { cat: "Architecture & Quality", name: "AI-Assisted Engineering", note: "Rapid scaffolding, refactoring & PR reviews" },
+      { cat: "Architecture & Quality", name: "Monorepos & CI Quality Gates", note: "Maintainability & test coverage" },
+      { cat: "Optimization", name: "A/B Testing (CRO)", note: "Hypothesis-driven conversion lift" },
+      { cat: "Optimization", name: "Core Web Vitals & SEO", note: "Speed, stability & search performance" }
+    ];
+
+    const stackCats = ["All", "Frontend", "UI & Styles", "Architecture & Quality", "Optimization"];
+    const stackFilters = document.getElementById("stackFilters");
+    const stackGrid = document.getElementById("stackGrid");
+
+    function renderStack(cat = "All") {
+      stackGrid.innerHTML = stackItems
+        .filter((s) => cat === "All" || s.cat === cat)
+        .map((s) => `
+          <div class="stack-card">
+            <span class="stack-cat mono">${s.cat}</span>
+            <strong>${s.name}</strong>
+            <span>${s.note}</span>
+          </div>
+        `).join("");
+    }
+
+    stackCats.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn" + (cat === "All" ? " active" : "");
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        stackFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderStack(cat);
+      });
+      stackFilters.appendChild(btn);
+    });
+    renderStack();
+  </script>
+</body>
+</html>
