@@ -494,7 +494,9 @@
       <div class="work-grid" id="workGrid"></div>
 
       <div class="press-strip">
-        <strong>External press context:</strong> BRUNT Workwear’s reported $4M Black Friday milestone (Forbes, Dec 9, 2026) highlights the scale of the storefront trajectory; full article access may be paywalled.
+        <strong>External press context:</strong>
+        <a class="ext-link" href="https://www.forbes.com/sites/shelleykohan/2026/12/09/brunt-workwears-4-million-black-friday-shows-blue-collar-brands-are-winning-retail/" target="_blank" rel="noreferrer">Forbes (Dec 9, 2026)</a>
+        covered BRUNT Workwear’s reported $4M Black Friday milestone, underscoring the scale of the storefront trajectory.
       </div>
     </section>
 
@@ -600,6 +602,8 @@
         title: "BRUNT Workwear",
         sourceUrl: "https://anatta.io/success-stories/brunt/",
         sourceLabel: "Anatta case study ↗",
+        pressUrl: "https://www.forbes.com/sites/shelleykohan/2026/12/09/brunt-workwears-4-million-black-friday-shows-blue-collar-brands-are-winning-retail/",
+        pressLabel: "Forbes coverage ↗",
         summary: "Mobile-first storefront architecture and Horizon-era modernization supporting rapid omnichannel growth.",
         details: "Supported high-volume product drops and peak traffic moments ($2.5M single-day peak and $300M+ annual revenue context, alongside a 20-point Lighthouse lift on the Horizon rebuild).",
         highlights: [
@@ -697,7 +701,10 @@
             </div>
             <div class="card-links mono">
               <span>View case study →</span>
-              ${p.sourceUrl ? `<a class="ext-link" href="${p.sourceUrl}" target="_blank" rel="noreferrer">${p.sourceLabel}</a>` : ""}
+              <span style="display:flex;gap:12px;flex-wrap:wrap">
+                ${p.sourceUrl ? `<a class="ext-link" href="${p.sourceUrl}" target="_blank" rel="noreferrer">${p.sourceLabel}</a>` : ""}
+                ${p.pressUrl ? `<a class="ext-link" href="${p.pressUrl}" target="_blank" rel="noreferrer">${p.pressLabel}</a>` : ""}
+              </span>
             </div>
           `;
           card.querySelectorAll(".ext-link").forEach((a) => {
@@ -734,6 +741,11 @@
         `;
       }
 
+      const links = [
+        p.sourceUrl ? `<a class="ext-link mono" href="${p.sourceUrl}" target="_blank" rel="noreferrer">${p.sourceLabel}</a>` : "",
+        p.pressUrl ? `<a class="ext-link mono" href="${p.pressUrl}" target="_blank" rel="noreferrer">${p.pressLabel}</a>` : ""
+      ].filter(Boolean).join(" · ");
+
       drawer.innerHTML = `
         <div class="drawer-top">
           <span class="mono" style="font-size:0.8rem;color:var(--muted)">${p.org}</span>
@@ -745,7 +757,7 @@
         <ul style="padding-left:18px;color:var(--ink);display:grid;gap:8px;margin:18px 0">
           ${p.highlights.map((h) => `<li>${h}</li>`).join("")}
         </ul>
-        ${p.sourceUrl ? `<p style="margin:14px 0"><a class="ext-link mono" href="${p.sourceUrl}" target="_blank" rel="noreferrer">${p.sourceLabel}</a></p>` : ""}
+        ${links ? `<p style="margin:14px 0">${links}</p>` : ""}
         ${interactive}
       `;
       drawerBackdrop.classList.add("open");
